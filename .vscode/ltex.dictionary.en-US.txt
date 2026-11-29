@@ -261,3 +261,9 @@ vcvars
 vswhere
 
 globals
+
+variadic
+cesiumlang
+lexing
+lexed
+predeclared
