@@ -84,14 +84,16 @@ while :; do
   page=$(gql -f query="{organization(login:\"$org\"){projectV2(number:$number){items(first:100$after){pageInfo{hasNextPage endCursor} nodes{id
     status: fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}
     synced: fieldValueByName(name:\"Synced status\"){... on ProjectV2ItemFieldTextValue{text}}
-    content{__typename ... on Issue{id number repository{nameWithOwner} status{name}}}}}}}}" \
-    --jq '.data.organization.projectV2.items | (.nodes[] | select(.content.__typename == "Issue") | [.id, (.status.name // ""), (.synced.text // ""), .content.id, .content.repository.nameWithOwner + "#" + (.content.number|tostring), (.content.status.name // "")] | join("\u001f")), "CURSOR\u001f" + (if .pageInfo.hasNextPage then .pageInfo.endCursor else "" end)')
-  while IFS="$us" read -r item p s issue ref i; do
+    content{__typename ... on Issue{id number state repository{nameWithOwner} status{name}}}}}}}}" \
+    --jq '.data.organization.projectV2.items | (.nodes[] | select(.content.__typename == "Issue") | [.id, (.status.name // ""), (.synced.text // ""), .content.id, .content.repository.nameWithOwner + "#" + (.content.number|tostring), (.content.status.name // ""), .content.state] | join("\u001f")), "CURSOR\u001f" + (if .pageInfo.hasNextPage then .pageInfo.endCursor else "" end)')
+  while IFS="$us" read -r item p s issue ref i state; do
     [ "$item" = CURSOR ] && { cursor=$p; continue; }
-    # never synced and closed: the issue's own closing status wins
-    first_closed=false
-    if [ -z "$s" ]; then case $i in Done | "Not planned" | Duplicate) first_closed=true ;; esac; fi
-    if [ -n "$p" ] && [ "$p" != "$s" ] && [ $first_closed = false ]; then
+    # a closed issue's own status wins: the Roadmap never reopens it. GitHub's
+    # workflows move a closed issue's row too (a pull request that names it
+    # sets "In progress"), and an open status set on the issue reopens it.
+    issue_wins=false
+    [ "$state" = CLOSED ] && issue_wins=true
+    if [ -n "$p" ] && [ "$p" != "$s" ] && [ $issue_wins = false ]; then
       # changed on the Roadmap (or never synced): the issue follows
       if [ "$p" != "$i" ]; then
         sid=$(issue_status_id "${ref%#*}" "$p")
@@ -102,7 +104,7 @@ while :; do
         fi
       fi
       set_project "$item" "$synced" "{text:\"$p\"}"; changed=$((changed + 1))
-    elif [ -n "$i" ] && [ "$i" != "$s" ]; then
+    elif [ -n "$i" ] && { [ "$i" != "$s" ] || { [ $issue_wins = true ] && [ "$p" != "$i" ]; }; }; then
       # changed on the issue: the Roadmap follows
       oid=$(option_id "$i")
       [ -n "$oid" ] || { echo "$ref: no Status option $i" >&2; continue; }
