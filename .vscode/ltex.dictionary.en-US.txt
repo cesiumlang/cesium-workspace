@@ -99,6 +99,7 @@ MSVC
 msvcrtd
 musl
 Namespacing
+NASM
 nchars
 Neovim
 nfields
