@@ -29,12 +29,12 @@ The process is Proposal 0000 (`cesium-src/proposals/0000-documentation-system.md
 - A file with front matter: `id = "P-NNNN"`, `type = "proposal"`, `status`. Numbers in order of filing.
 - Sections: Motivation, Design (numbered points, each acceptable alone), Alternatives, Drawbacks, Open questions; for one carried from an issue, What changed since the record.
 - **Status:** `draft` or `proposed` by anyone; `accepted`, `rejected`, `superseded` by emanspeaks only; `withdrawn` by the author or emanspeaks. An agent writes a proposal and recommends; it never sets `accepted`.
-- Acceptance is emanspeaks merging the proposal's pull request with `accepted`; the type requires an approval of the accepted text: `skein approve P-NNNN --from-pull-request` after his approving review.
+- Acceptance is emanspeaks merging the proposal's pull request with `accepted`; the type requires an approval of the accepted text, his, recorded from his approving review with `skein approve P-NNNN --from-pull-request`; never by an agent.
 
 ## Tests (`bootstrap/tests/`)
 
 - A test names the rules it checks under its header comment: `// spec: s0.expr.alloc, s0.check.address-context`.
-- Citations are reviewed: after adding or changing one, `skein review FILE`, and commit `.skein/reviews/`. When a cited rule changes, `skein check` reports the citation until it is reviewed again.
+- Citations are reviewed: after adding or changing one, look at the test against the rule, then `skein review FILE`; after changing a rule that tests cite, look at those tests, then `skein clear ID`. Commit `.skein/reviews/`, and list in the pull request what was reviewed. Agents may do this for the tests' citations only (emanspeaks, 2026-11-29), an exception to Skein's instructions for agents in `cesium-src/CLAUDE.md`: never `skein approve`, and never `.skein/approvals/`, `.skein/signers.toml` or `.skein/baselines/`.
 - A test of what stage 0 rejects because the design is open cites nothing.
 
 ## Checking

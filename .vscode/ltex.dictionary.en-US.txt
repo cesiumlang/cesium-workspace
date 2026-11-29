@@ -99,6 +99,7 @@ MSVC
 msvcrtd
 musl
 Namespacing
+NASM
 nchars
 Neovim
 nfields
@@ -260,3 +261,9 @@ vcvars
 vswhere
 
 globals
+
+variadic
+cesiumlang
+lexing
+lexed
+predeclared
