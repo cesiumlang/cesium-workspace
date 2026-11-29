@@ -152,6 +152,11 @@
     "zig.zls.warnStyle": true,
     "zig.zls.enableArgumentPlaceholders": false,
 
+    // cesium-src: the compilers zcsls checks with, as `zig build` there writes
+    // them; relative to the first folder. Their folder is also on the PATH
+    // from .envrc, but only for a VS Code started from a direnv shell.
+    "cesium.compiler.path": "cesium-src/zig-out/bin",
+
     // cesium-src: clangd is the language server for the C that `zig cc`
     // compiles. The clangd extension offers to download clangd when none is
     // on PATH. The Microsoft C/C++ extension stays for debugging only.
