@@ -13,3 +13,6 @@
 [submodule "cesiumlang.org"]
 	path = cesiumlang.org
 	url = https://github.com/cesiumlang/cesiumlang.org.git
+[submodule "riptide"]
+	path = riptide
+	url = https://github.com/chasingdaylight/riptide.git
