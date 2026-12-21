@@ -295,3 +295,8 @@ anims
 fruns
 fstrs
 stringf
+pcts
+ptag
+raddbg
+scroller
+tagf
