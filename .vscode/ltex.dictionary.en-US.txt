@@ -280,3 +280,8 @@ datas
 rasterizes
 sfnt
 upem
+Segoe
+aro
+buildutils
+ifndef
+rstdbuild
