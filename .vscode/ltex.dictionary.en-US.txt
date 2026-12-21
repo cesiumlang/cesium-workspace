@@ -275,3 +275,4 @@ municode
 rasterizer
 rgui
 zwanzig
+VibeFPMGUI
