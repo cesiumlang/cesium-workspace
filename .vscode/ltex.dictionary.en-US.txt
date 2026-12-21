@@ -300,3 +300,4 @@ ptag
 raddbg
 scroller
 tagf
+emanspeaks
