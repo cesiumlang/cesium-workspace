@@ -285,3 +285,7 @@ aro
 buildutils
 ifndef
 rstdbuild
+WinAPI
+WinForms-like
+scratchpad
+worktree
