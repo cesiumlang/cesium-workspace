@@ -291,3 +291,7 @@ scratchpad
 worktree
 consolas
 mdesk
+anims
+fruns
+fstrs
+stringf
