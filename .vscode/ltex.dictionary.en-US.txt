@@ -289,3 +289,5 @@ WinAPI
 WinForms-like
 scratchpad
 worktree
+consolas
+mdesk
