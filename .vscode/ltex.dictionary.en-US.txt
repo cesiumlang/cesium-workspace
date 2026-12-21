@@ -263,3 +263,15 @@ lexed
 predeclared
 cesiumlang
 rform
+DirectWrite
+EDG
+IntelliSense-like
+ZON
+cspell
+edgcpp
+libc
+markdownlint
+municode
+rasterizer
+rgui
+zwanzig
