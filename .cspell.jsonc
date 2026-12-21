@@ -28,5 +28,12 @@
   ],
   "allowCompoundWords": true,
   "ignoreWords": [],
-  "ignoreRegExpList": [],
+  "ignoreRegExpList": [
+    "/-W.*/",
+    "/-D.*/",
+    "/-X.*/",
+    "/-i.*/",
+    "/-I.*/",
+    "/-f.*/",
+  ],
 }
