@@ -26,6 +26,8 @@
       "*.csm": "cesium",
       "*.csi": "cesium",
       "VERSION": "plaintext",
+      // a RIPTIDE form file is ZON
+      "*.rform": "zig",
       ".local-gitignore": "gitignore",
       ".github/workflows/exempt.txt": "gitignore",
       ".clangd": "yaml",
