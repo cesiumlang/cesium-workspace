@@ -276,3 +276,7 @@ rasterizer
 rgui
 zwanzig
 VibeFPMGUI
+datas
+rasterizes
+sfnt
+upem
