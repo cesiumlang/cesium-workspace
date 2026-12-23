@@ -330,3 +330,17 @@ vscode-codicons
 winget
 xterm
 xxHash
+Entypo
+Fontello
+IcoMoon
+Maki
+Mapbox
+Wyhash
+dasm
+datatype
+loopback
+msdl
+rflags
+smsv
+zreg
+zyantific
