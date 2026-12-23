@@ -301,3 +301,5 @@ raddbg
 scroller
 tagf
 emanspeaks
+metadesk
+sRGB
