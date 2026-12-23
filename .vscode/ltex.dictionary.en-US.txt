@@ -478,3 +478,6 @@ winpty
 wuffs
 zig
 commctrl
+ConDrv
+nupkg
+winconpty
