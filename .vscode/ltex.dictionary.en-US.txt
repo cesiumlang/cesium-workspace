@@ -477,3 +477,4 @@ vulkan-zig
 winpty
 wuffs
 zig
+commctrl
