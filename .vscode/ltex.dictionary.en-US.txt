@@ -505,3 +505,6 @@ libcxx
 mcpu
 nostd
 nostdlibinc
+POPFQ
+PUSHFQ
+movzx
