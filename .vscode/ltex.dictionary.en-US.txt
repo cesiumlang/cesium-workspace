@@ -499,3 +499,9 @@ ntdll
 segoeuib
 srvinit
 vsdbg
+gdwarf
+isysroot
+libcxx
+mcpu
+nostd
+nostdlibinc
