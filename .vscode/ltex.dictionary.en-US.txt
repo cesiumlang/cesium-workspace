@@ -498,3 +498,4 @@ ndash
 ntdll
 segoeuib
 srvinit
+vsdbg
