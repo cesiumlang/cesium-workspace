@@ -511,3 +511,7 @@ movzx
 FUNCSIG
 Vexu
 arocc
+mdmp
+msgnum
+vranges
+vsize
