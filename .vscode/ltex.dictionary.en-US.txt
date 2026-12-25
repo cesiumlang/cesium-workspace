@@ -515,3 +515,7 @@ mdmp
 msgnum
 vranges
 vsize
+dbgeng
+hresult
+vtable
+wchar
