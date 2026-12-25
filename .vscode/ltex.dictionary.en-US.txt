@@ -508,3 +508,6 @@ nostdlibinc
 POPFQ
 PUSHFQ
 movzx
+FUNCSIG
+Vexu
+arocc
