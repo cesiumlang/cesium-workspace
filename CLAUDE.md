@@ -7,7 +7,6 @@ This repository is the parent of the Cesium repositories. It has no code of its 
 - `devkits/` builds the devkit. Its submodules: `qbe/`, `llvm-project/`.
 - `vscode-cesium/` is the VS Code extension and the temporary language server `zcsls` (Zig). Its submodule: `grammar/`.
 - `dot-github/` is cesiumlang/.github, the organization profile and the shared workflows.
-- `riptide/` is chasingdaylight/riptide, RIPTIDE: a native Windows IDE with a GUI designer that writes Win32 code in C and Zig, meant for Cesium in the end. It is not a Cesium repository: its own `CLAUDE.md` has its rules (GitHub work as the Chasing Daylight Agent app, as Skein), and the design rule below does not cover it.
 
 ## Rules
 
